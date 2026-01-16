@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Anshikaa 💙</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  width:100vw;
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(to bottom,#0a2a66,#1e90ff);
+  color:white;
+  position:relative;
+}
+
+/* CLOUDS */
+.cloud{position:absolute;top:40px;background:white;width:120px;height:40px;border-radius:20px;opacity:0.8;}
+.cloud:before,.cloud:after{content:"";position:absolute;background:white;border-radius:50%;}
+.cloud:before{width:50px;height:50px;top:-25px;left:15px;}
+.cloud:after{width:70px;height:70px;top:-35px;right:15px;}
+
+/* PLANE */
+#plane{
+  position:absolute;
+  top:200px;
+  left:50%;
+  transform:translateX(-50%) rotate(-15deg);
+  font-size:55px;
+  cursor:pointer;
+  transition:2s ease;
+  z-index:5;
+}
+.fly{
+  transform:translateX(70vw) translateY(-150px) rotate(15deg) scale(1.1);
+}
+
+/* CLICK INSTRUCTION */
+#clickText{
+  position:absolute;
+  top:180px;
+  left:calc(50% + 50px);
+  color:yellow;
+  font-weight:bold;
+  font-size:16px;
+  z-index:6;
+}
+
+/* SLIDES */
+.slide{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100vw;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  display:none;
+}
+.slide p, .slide h1{
+  max-width:90%;
+  margin:auto;
+}
+
+/* BUTTONS */
+button{
+  margin-top:20px;
+  padding:12px 28px;
+  border:none;
+  border-radius:25px;
+  background:#00d4ff;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* BALLOONS */
+.balloon{
+  position:absolute;
+  bottom:-100px;
+  width:40px;
+  height:55px;
+  border-radius:50%;
+  animation:float 9s linear infinite;
+}
+@keyframes float{to{transform:translateY(-120vh);}}
+
+/* CONFETTI */
+.confetti{
+  position:absolute;
+  width:8px;
+  height:8px;
+  animation:fall 2s linear infinite;
+}
+@keyframes fall{to{transform:translateY(100vh);}}
+</style>
+</head>
+<body>
+
+<!-- CLOUDS -->
+<div class="cloud" style="left:10%"></div>
+<div class="cloud" style="left:45%"></div>
+<div class="cloud" style="left:75%"></div>
+
+<!-- PLANE -->
+<div id="plane" onclick="startSlides()">✈️</div>
+<div id="clickText">Click here ✈️ ➜</div>
+
+<!-- BALLOONS -->
+<div class="balloon" style="left:15%;background:pink;"></div>
+<div class="balloon" style="left:35%;background:yellow;"></div>
+<div class="balloon" style="left:55%;background:cyan;"></div>
+<div class="balloon" style="left:75%;background:orange;"></div>
+
+<!-- Slides -->
+<div class="slide" id="slide0">
+  <h1>HAPPYY BIRTHDAY ANSHKKAA ✨💗</h1>
+  <p>You have this calm, effortless charm — and I really admire how focused and driven you are.<br>Wishing you a year that matches your energy and goals ✨</p>
+  <button onclick="nextSlide()">Next ➜</button>
+</div>
+
+<div class="slide" id="slide1">
+  <p>Sometimes I wonder if you even realize the effect you have… the way your smile can make the world feel brighter, yet a little dangerously tempting.</p>
+  <button onclick="nextSlide()">Press Next ➜</button>
+</div>
+
+<div class="slide" id="slide2">
+  <p>Like that time I accidentally called you ‘Anshik’ and you got all funny-gussa—just bhagg to tu type natak—but honestly, it made me laugh more than anything.</p>
+  <button onclick="nextSlide()">Next ➜</button>
+</div>
+
+<div class="slide" id="slide3">
+  <p>Or when I stood in assembly and randomly said that Jesus has the Totem of Undying, and you couldn’t stop laughing.<br>And then there was the Gauss Law moment… or should I say ‘Gass Law’? You laughed so hard, I thought you’d never stop.</p>
+  <button onclick="nextSlide()">Next ➜</button>
+</div>
+
+<div class="slide" id="slide4">
+  <h1>Just wanted to say again ✨💖</h1>
+  <p>You bring joy, laughter, and that effortless charm everywhere you go. May your year be filled with amazing memories and success!</p>
+  <button onclick="nextSlide()">Next ➜</button>
+</div>
+
+<div class="slide" id="slide5">
+  <p>There’s something more…</p>
+  <button onclick="nextSlide()">Press here 👀</button>
+</div>
+
+<div class="slide" id="slide6">
+  <p>There’s something really graceful about your wavy hair and the quiet confidence you carry.<br>Hope this year treats you kindly 💫</p>
+  <button onclick="nextSlide()">Next ➜</button>
+</div>
+
+<div class="slide" id="slide7">
+  <p><b>kyaa tujhee yehh website achi lagi?? 😭</b></p>
+  <button onclick="finalCelebrate()">Yes 💙</button>
+  <button onclick="finalCelebrate()">Absolutely Yes 😭</button>
+</div>
+
+<div class="slide" id="slide8">
+  <p>idk tujhe yeh acha laga ki nahi, but jo bhi 😭 hopefully pasand aya hoga, btw tu pyaari dikh rahi hai 😝, yeh batao, biryani khane kab chlna hai!?!? Pavbhaji bhi chalega 😂</p>
+</div>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+
+function showSlide(index){
+  slides.forEach((s,i)=>{s.style.display='none';});
+  slides[index].style.display='flex';
+}
+
+// Start slides with plane click
+function startSlides(){
+  document.getElementById('plane').classList.add('fly');
+  document.getElementById('clickText').style.display='none'; // hide instruction
+  showSlide(0);
+}
+
+function nextSlide(){
+  currentSlide++;
+  if(currentSlide < slides.length){
+    showSlide(currentSlide);
+  }
+}
+
+function finalCelebrate(){
+  // Full confetti + balloons
+  for(let i=0;i<70;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"%";
+    c.style.top="-10px";
+    c.style.background=["red","yellow","cyan","pink","white"][Math.floor(Math.random()*5)];
+    document.body.appendChild(c);
+  }
+  for(let i=0;i<50;i++){
+    let b=document.createElement("div");
+    b.className="balloon";
+    b.style.left=Math.random()*100+"%";
+    b.style.background=["red","yellow","cyan","pink","white"][Math.floor(Math.random()*5)];
+    document.body.appendChild(b);
+  }
+  setTimeout(()=>{
+    currentSlide++;
+    if(currentSlide < slides.length) showSlide(currentSlide);
+  },10000);
+}
+</script>
+
+</body>
+</html>
